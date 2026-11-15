@@ -188,6 +188,7 @@ export const MACHINES: readonly Machine[] = [
   { source: 'JavaScript', target: 'C', type: 'translate', label: 'QuickJS', url: 'https://bellard.org/quickjs/quickjs.html#qjsc-compiler' },
   { source: 'Java', target: 'Java bytecode', type: 'translate', label: 'Java compiler', url: 'https://en.wikipedia.org/wiki/List_of_compilers#Java_compilers' },
   { source: 'Java', target: 'JavaScript', type: 'translate', label: 'GWT', url: 'https://www.gwtproject.org/' },
+  { source: 'Java', target: 'JavaScript', type: 'translate', label: 'J2CL', url: 'https://github.com/google/j2cl' },
   { source: 'Java bytecode', target: { group: 'Machine code' }, type: 'interpret', label: 'JVM', url: 'https://en.wikipedia.org/wiki/List_of_Java_virtual_machines' },
   { source: 'Java bytecode', target: { group: 'Machine code' }, type: 'translate', label: 'native-image', url: 'https://www.graalvm.org/jdk25/reference-manual/native-image/' },
   { source: { group: 'C/C++' }, target: { group: 'Machine code' }, type: 'interpret', label: 'Cling', url: 'https://root.cern/cling/' },
