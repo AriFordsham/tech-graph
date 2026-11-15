@@ -203,7 +203,7 @@ export const MACHINES: readonly Machine[] = [
   { source: 'WebAssembly text format', target: 'WebAssembly', type: 'translate', label: 'wat2wasm', url: 'https://webassembly.github.io/wabt/doc/wat2wasm.1.html' },
   { source: 'Java bytecode', target: 'WebAssembly', type: 'translate', label: 'TeavM', url: 'https://www.teavm.org/' },
   { source: 'Java bytecode', target: 'JavaScript', type: 'translate', label: 'TeavM', url: 'https://www.teavm.org/' },
-  { source: 'Java bytecode', target: 'C', type: 'translate', label: 'TeavM', url: 'https://www.teavm.org/' },
+  { source: 'Java bytecode', target: 'C', type: 'translate', label: 'TeavM', url: 'https://www.teavm.org/docs/c-backend/getting-started.html' },
 ];
 
 /** Expand every machine so that `source`/`target` are leaf nodes only.
