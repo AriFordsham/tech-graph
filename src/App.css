@@ -414,7 +414,7 @@ CSS variables follow shadcn/ui theming spec (OKLCH color space).
     box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
   }
 
-  /* Edge-type key — bottom left */
+  /* Machine-type key — bottom left */
   .key {
     position: absolute;
     bottom: 16px;
@@ -487,6 +487,162 @@ CSS variables follow shadcn/ui theming spec (OKLCH color space).
     clip: rect(0, 0, 0, 0);
     border: 0;
     white-space: nowrap;
+  }
+
+  /* --- Top-left control stack (search/directions + Matrix button) --- */
+  .top-left {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 35;
+    pointer-events: auto;
+  }
+
+  /* --- Reachability matrix page (full screen, over the graph) --- */
+  .matrix-page {
+    position: absolute;
+    inset: 0;
+    z-index: 60;
+    background: var(--background);
+    color: var(--foreground);
+    overflow: auto;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+  }
+  .matrix-head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .matrix-title h2 {
+    margin: 0 0 4px 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+  }
+  .matrix-title p {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--muted-foreground);
+  }
+  .matrix-wrap {
+    display: flex;
+    justify-content: center;
+    flex: 1;
+    overflow: auto;
+  }
+  .matrix-table-container {
+    width: 100%;
+    max-width: 1100px;
+    overflow: auto;
+  }
+  .matrix-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+    min-width: 600px;
+  }
+  .matrix-table th,
+  .matrix-table td {
+    border: 1px solid var(--border);
+    text-align: center;
+    padding: 5px 7px;
+    line-height: 1.2;
+    vertical-align: middle;
+  }
+  .matrix-table thead th {
+    position: sticky;
+    top: 0;
+    background: var(--background);
+    z-index: 2;
+    font-weight: 600;
+    font-size: 0.75rem;
+  }
+  .matrix-table th.corner-cell {
+    position: sticky;
+    left: 0;
+    top: 0;
+    background: var(--muted);
+    z-index: 3;
+    border-bottom: 1px solid var(--border);
+    border-right: 2px solid var(--border);
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    letter-spacing: 0.05em;
+    color: var(--muted-foreground);
+  }
+  .matrix-table th.row-label-cell {
+    position: sticky;
+    left: 0;
+    background: var(--background);
+    z-index: 1;
+    font-weight: 600;
+    text-align: left;
+    padding-left: 10px;
+    border-right: 2px solid var(--border);
+  }
+  .matrix-table td.matrix-cell {
+    width: 42px;
+    min-width: 42px;
+    height: 34px;
+    font-size: 1rem;
+  }
+  .matrix-cell--yes {
+    color: var(--primary);
+    font-weight: 700;
+  }
+  .matrix-cell--no {
+    color: var(--muted-foreground);
+  }
+  .matrix-cell--self {
+    opacity: 0.55;
+  }
+  .matrix-footer {
+    margin-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 0.875rem;
+  }
+  .matrix-legend {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .legend-symbol {
+    width: 14px;
+    text-align: center;
+    font-weight: 700;
+  }
+  .legend-symbol--yes {
+    color: var(--primary);
+  }
+  .legend-symbol--no {
+    color: var(--muted-foreground);
+  }
+  .legend-symbol--self {
+    color: var(--muted-foreground);
+    opacity: 0.6;
+  }
+  .matrix-summary p {
+    margin: 0 0 6px 0;
+  }
+  .matrix-summary em {
+    color: var(--primary);
+    font-style: normal;
+    font-weight: 600;
   }
 }
 

@@ -2,20 +2,23 @@
 
 Owns the Cytoscape core instance, its ref, the tap handler and the window
 resize listener. Notifies the parent via onInit (passes the core) and
-onNodeTap (passes the tapped node's label). All graph behaviour (highlighting,
+onLanguageTap (passes the tapped language's label). All graph behaviour (highlighting,
 fitting, navigation) lives in the parent and is driven through the cy ref.
 */
 
 import cytoscape from 'cytoscape';
+import fcose from 'cytoscape-fcose';
 import { useEffect, useRef } from 'react';
-import { toCyElements } from '../data';
+import { toCyElements } from '../lib/cyElements';
+
+cytoscape.use(fcose);
 
 export const CY_STYLE: cytoscape.StylesheetStyle[] = [
   {
     selector: 'node',
     style: {
       label: 'data(label)',
-      // Box nodes with labels centered inside, sized to fit the label text.
+      // Box languages with labels centered inside, sized to fit the label text.
       shape: 'roundrectangle',
       'text-valign': 'center',
       'text-halign': 'center',
@@ -32,6 +35,40 @@ export const CY_STYLE: cytoscape.StylesheetStyle[] = [
       width: 'data(width)',
       height: 'data(height)',
       'z-index': 10,
+    },
+  },
+  {
+    // Group (compound parent) nodes: the containing box with label inside.
+    selector: 'node[isGroup]',
+    style: {
+      label: 'data(label)',
+      shape: 'rectangle',
+      'text-valign': 'center',
+      'text-halign': 'center',
+      color: '#0f172a',
+      'font-size': '10',
+      'font-weight': 700,
+      'text-wrap': 'wrap',
+      'text-max-width': '140',
+      'text-outline-width': 0,
+      'background-color': '#f1f5f9',
+      'border-width': 2,
+      'border-style': 'solid',
+      'border-color': '#64748b',
+      'border-opacity': 0.9,
+      'padding': '10',
+      width: 220,
+      height: 140,
+      'z-index': 20,
+    },
+  },
+  {
+    // Leaf nodes that live inside a group: slightly smaller border.
+    selector: 'node[parent]',
+    style: {
+      'border-width': 1,
+      'border-color': '#64748b',
+      'border-opacity': 0.5,
     },
   },
   {
@@ -61,37 +98,37 @@ export const CY_STYLE: cytoscape.StylesheetStyle[] = [
       'z-index': 5,
     },
   },
-  { selector: '.node-dimmed', style: { opacity: 0.15 } },
-  { selector: '.edge-dimmed', style: { opacity: 0.12 } },
+  { selector: '.language-dimmed', style: { opacity: 0.15 } },
+  { selector: '.machine-dimmed', style: { opacity: 0.12 } },
   {
-    selector: '.highlighted-node',
+    selector: '.highlighted-language',
     style: { 'border-width': 4, 'border-color': '#f59e0b', 'z-index': 9999, opacity: 1 },
   },
   {
-    selector: '.highlighted-edge',
+    selector: '.highlighted-machine',
     style: { width: 5, opacity: 1, 'z-index': 9998 },
   },
 ];
 
 export const CY_LAYOUT = {
-  name: 'cose',
+  name: 'fcose',
   animate: false,
-  padding: 60,
-  nodeRepulsion: 120000,
-  edgeElasticity: 0.45,
-  gravity: 0.12,
+  padding: 80,
+  quality: 'default',
   randomize: false,
-  avoidOverlap: true,
-  avoidOverlapPadding: 100,
-  nodeDimensionsIncludeLabels: false,
+  nodeRepulsion: 400000,
+  idealEdgeLength: 150,
+  gravity: 1.7,
+  numIter: 2500,
+  nestingFactor: 0,
 };
 
 interface GraphCanvasProps {
   onInit: (cy: cytoscape.Core) => void;
-  onNodeTap: (label: string) => void;
+  onLanguageTap: (label: string) => void;
 }
 
-export default function GraphCanvas({ onInit, onNodeTap }: GraphCanvasProps) {
+export default function GraphCanvas({ onInit, onLanguageTap }: GraphCanvasProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const cyRef = useRef<cytoscape.Core | null>(null);
 
@@ -113,7 +150,7 @@ export default function GraphCanvas({ onInit, onNodeTap }: GraphCanvasProps) {
     cy.on('layoutend', () => {
       cy.animate({ fit: { eles: cy.elements(), padding: 40 } }, { duration: 700 });
     });
-    // Run the layout after the elements exist — otherwise every node lands at
+    // Run the layout after the elements exist — otherwise every language lands at
     // (0,0) and renders stacked on top of each other.
     cy.layout(CY_LAYOUT).run();
     // Fallback fit in case layoutend doesn't fire or runs before container is measured.
@@ -122,7 +159,29 @@ export default function GraphCanvas({ onInit, onNodeTap }: GraphCanvasProps) {
     });
 
     cy.on('tap', 'node', (evt) => {
-      onNodeTap(evt.target.data('label'));
+      const language = evt.target;
+      const url = language.data('url');
+      if (url) {
+        window.open(url, '_blank');
+      }
+      onLanguageTap(language.data('label'));
+    });
+
+    cy.on('tap', 'edge', (evt) => {
+      const url = evt.target.data('url');
+      if (url) {
+        window.open(url, '_blank');
+      }
+    });
+
+    // Visual feedback: pointer cursor over clickable edges (those with a url).
+    cy.on('mouseover', 'edge', (evt) => {
+      if (evt.target.data('url')) {
+        cy.container().style.cursor = 'pointer';
+      }
+    });
+    cy.on('mouseout', 'edge', () => {
+      cy.container().style.cursor = 'grab';
     });
 
     // FIX: store the handler in a const so addEventListener/removeEventListener
@@ -135,7 +194,7 @@ export default function GraphCanvas({ onInit, onNodeTap }: GraphCanvasProps) {
       window.removeEventListener('resize', handleResize);
       cy.destroy();
     };
-  }, [onInit, onNodeTap]);
+  }, [onInit, onLanguageTap]);
 
-  return <div id="cy" ref={containerRef} />;
+  return <div id="cy" ref={containerRef} style={{ width: '100%', height: '100%' }} />;
 }

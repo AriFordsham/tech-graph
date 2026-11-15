@@ -17,7 +17,7 @@ interface DirectionsPanelProps {
   onToChange: (value: string) => void;
   onNavigate: () => void;
   onClose: () => void;
-  nodeLabels: string[];
+  languageLabels: string[];
 }
 
 export default function DirectionsPanel({
@@ -27,7 +27,7 @@ export default function DirectionsPanel({
   onToChange,
   onNavigate,
   onClose,
-  nodeLabels,
+  languageLabels,
 }: DirectionsPanelProps) {
   return (
     <div className="directions-panel">
@@ -52,7 +52,7 @@ export default function DirectionsPanel({
             onSelect={(label) => onFromChange(label)}
             onSearch={() => {}}
             onDirections={() => {}}
-            options={nodeLabels}
+            options={languageLabels}
             showGoButton={false}
             showDirectionsButton={false}
             fixed={false}
@@ -67,7 +67,7 @@ export default function DirectionsPanel({
             onSelect={(label) => onToChange(label)}
             onSearch={onNavigate}
             onDirections={() => {}}
-            options={nodeLabels}
+            options={languageLabels}
             showGoButton={true}
             showDirectionsButton={false}
             goButtonId="btnNavigate"

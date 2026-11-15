@@ -1,8 +1,8 @@
 /* Tech Graph — search lozenge with autocomplete dropdown (Google Maps style).
 
-A custom filtered dropdown shows node matches as you type. There is no native
-<datalist> and no down arrow; picking an entry (click, Enter, or arrow keys)
-sets the value and, when a search action is wired, navigates to that node.
+A custom filtered dropdown shows language matches as you type. There is no native
+`<datalist>` and no down arrow; picking an entry (click, Enter, or arrow keys)
+sets the value and, when a search action is wired, navigates to that language.
 
 The lozenge can be rendered fixed-position (standalone search, top-left) or
 inline (embedded inside the directions panel). The embedded Go and Directions
@@ -46,7 +46,7 @@ export default function SearchLozenge({
   onSearch,
   onDirections,
   options,
-  inputId = 'nodeSearch',
+  inputId = 'languageSearch',
   fixed = true,
   showGoButton = true,
   showDirectionsButton = true,
@@ -158,7 +158,7 @@ export default function SearchLozenge({
         onFocus={() => {
           if (filtered.length > 0) setOpen(true);
         }}
-        placeholder="Search technologies"
+        placeholder="Search languages and machines"
       />
       {open && filtered.length > 0 && (
         <div ref={menuRef} className="search-menu">
